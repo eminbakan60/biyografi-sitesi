@@ -1,0 +1,47 @@
+export const unluler = [
+  {
+    slug: "aziz-sancar",
+    ad: "Aziz Sancar",
+    kategori: "Bilim İnsanları",
+    meslek: "Biyokimyager ve Moleküler Biyolog",
+    dogumTarihi: "8 Eylül 1946",
+    dogumYeri: "Savur, Mardin",
+    oduller: "Nobel Kimya Ödülü (2015)",
+    ozet: "DNA onarımı üzerine yaptığı çalışmalarla 2015 Nobel Kimya Ödülü'nü kazanan Türk bilim insanı.",
+    biyografi: [
+      "Aziz Sancar, 8 Eylül 1946 tarihinde Mardin'in Savur ilçesinde orta gelirli bir çiftçi ailesinin yedinci çocuğu olarak dünyaya geldi. İlk ve orta öğrenimini Savur ve Mardin'de tamamladıktan sonra İstanbul Üniversitesi Tıp Fakültesi'ne girdi.",
+      "Tıp eğitimini birincilikle tamamladıktan sonra bir süre Savur'da doktorluk yaptı. Ardından kazandığı bursla ABD'ye giderek Dallas Teksas Üniversitesi'nde moleküler biyoloji alanında doktora çalışmasına başladı.",
+      "Hücrelerin hasar gören DNA'ları nasıl onardığını ve genetik bilgisini koruduğunu haritalandıran araştırmaları sayesinde 2015 yılında Tomas Lindahl ve Paul Modrich ile birlikte Nobel Kimya Ödülü'ne layık görüldü.",
+    ],
+  },
+  {
+    slug: "halil-inalcik",
+    ad: "Halil İnalcık",
+    kategori: "Tarihçiler",
+    meslek: "Tarihçi ve Akademisyen",
+    dogumTarihi: "26 Mayıs 1916 - 25 Temmuz 2016",
+    dogumYeri: "İstanbul",
+    oduller: "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülü",
+    ozet: "Osmanlı tarihi alanındaki temel eserleriyle 'Tarihçilerin Kutbu' olarak anılan bilim insanı.",
+    biyografi: [
+      "Halil İnalcık, 1916 yılında İstanbul'da doğdu. Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi Tarih Bölümü'nden mezun olduktan sonra aynı fakültede akademik kariyerine başladı.",
+      "Osmanlı İmparatorluğu'nun sosyal ve ekonomik tarihi üzerine arşiv belgelerine dayalı çalışmalarıyla dünya çapında otorite kabul edildi. Chicago Üniversitesi ve Bilkent Üniversitesi'nde tarih bölümlerinin kurulmasına öncülük etti.",
+      "İngilizce ve Türkçe kaleme aldığı onlarca temel eser, bugün dünyanın önde gelen üniversitelerinde ders kitabı olarak okutulmaktadır.",
+    ],
+  },
+  {
+    slug: "cahit-arf",
+    ad: "Cahit Arf",
+    kategori: "Bilim İnsanları",
+    meslek: "Matematikçi",
+    dogumTarihi: "11 Ekim 1910 - 26 Aralık 1997",
+    dogumYeri: "Selanik",
+    oduller: "TÜBİTAK Bilim Ödülü",
+    ozet: "Arf Değişmezi ve Arf Halkaları kavramlarıyla dünya matematik literatürüne geçmiş Türk matematikçi.",
+    biyografi: [
+      "Cahit Arf, 1910 yılında Selanik'te doğdu. Balkan Savaşları'nın ardından ailesiyle birlikte Türkiye'ye göç etti. Yükseköğrenimini Fransa'da École Normale Supérieure'de tamamladı.",
+      "Almanya'da Göttingen Üniversitesi'nde doktorasını yaparken cebir alanında kendi adıyla anılan 'Arf Değişmezi' ve 'Arf Halkaları' teoremlerini geliştirdi.",
+      "Türkiye'ye döndükten sonra İstanbul Üniversitesi, ODTÜ ve TÜBİTAK'ın kuruluş süreçlerinde aktif rol alarak Türkiye'de matematik ve temel bilimlerin gelişimine büyük katkı sağladı.",
+    ],
+  },
+];
