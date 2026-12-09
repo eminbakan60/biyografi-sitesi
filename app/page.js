@@ -1,35 +1,40 @@
-import Link from "next/link";
-import pool from "../lib/db";
-import KisiListesi from "./KisiListesi";
+import pool from '@/lib/db';
+import Link from 'next/link';
+import KisiListesi from './KisiListesi';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const { rows: kisiler } = await pool.query(
-    "SELECT * FROM kisiler ORDER BY id DESC"
-  );
+  const result = await pool.query('SELECT * FROM kisiler ORDER BY id DESC');
+  const kisiler = result.rows;
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900 p-8">
-      <div className="max-w-4xl mx-auto">
-        <header className="border-b pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="min-h-screen bg-gray-50">
+      {/* Üst Başlık Alanı */}
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight">Biyografi Arşivi</h1>
-            <p className="text-gray-600 mt-2">
-              Tarihe ve bilime yön veren isimlerin hayat hikayeleri
+            <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+              Biyografi Arşivi
+            </h1>
+            <p className="text-gray-500 mt-1 text-sm">
+              Tarihe, bilime, sanata ve spora yön veren isimlerin hayat hikayeleri
             </p>
           </div>
 
           <Link
             href="/ekle"
-            className="inline-block bg-blue-600 text-white text-sm font-medium px-4 py-2.5 rounded-lg hover:bg-blue-700 transition text-center"
+            className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-700 shadow-sm transition"
           >
-            + Yeni Kişi Ekle
+            + Yeni Biyografi Ekle
           </Link>
-        </header>
+        </div>
+      </header>
 
+      {/* Ana İçerik */}
+      <main className="max-w-6xl mx-auto px-6 py-8">
         <KisiListesi kisiler={kisiler} />
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
