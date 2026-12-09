@@ -28,9 +28,18 @@ export default async function KisiDetay({ params, searchParams }) {
 
   return (
     <main className="max-w-4xl mx-auto p-6">
-      <Link href="/" className="text-blue-600 hover:underline text-sm mb-6 inline-block">
-        ← Tüm Biyografilere Dön
-      </Link>
+      <div className="flex justify-between items-center mb-6">
+        <Link href="/" className="text-blue-600 hover:underline text-sm">
+          ← Tüm Biyografilere Dön
+        </Link>
+
+        <Link
+          href={`/duzenle/${slug}`}
+          className="bg-amber-500 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-amber-600 transition"
+        >
+          Biyografiyi Düzenle
+        </Link>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2 bg-white p-6 rounded-xl shadow border">
