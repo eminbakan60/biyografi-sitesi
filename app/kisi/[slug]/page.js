@@ -1,95 +1,96 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import pool from "../../../lib/db";
+import pool from '@/lib/db';
+import Link from 'next/link';
+import { notFound, redirect } from 'next/navigation';
 
-export const dynamic = "force-dynamic";
-
-export default async function KisiDetay({ params }) {
+export default async function KisiDetay({ params, searchParams }) {
   const { slug } = await params;
-  const { rows } = await pool.query("SELECT * FROM kisiler WHERE slug = $1", [
-    slug,
-  ]);
-  const kisi = rows[0];
+  const queryParams = await searchParams;
+  const hata = queryParams?.hata;
+
+  const result = await pool.query('SELECT * FROM kisiler WHERE slug = $1', [slug]);
+  const kisi = result.rows[0];
 
   if (!kisi) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-8">
-        <h1 className="text-2xl font-bold mb-4">Kişi bulunamadı.</h1>
-        <Link href="/" className="text-blue-600 hover:underline">
-          ← Ana Sayfaya Dön
-        </Link>
-      </div>
-    );
+    notFound();
   }
 
-  async function kisiSil() {
-    "use server";
-    await pool.query("DELETE FROM kisiler WHERE slug = $1", [slug]);
-    redirect("/");
-  }
+  async function kisiSil(formData) {
+    'use server';
 
-  const paragraflar = kisi.biyografi.split("\n\n");
+    const girilenSifre = formData.get('sifre');
+    if (girilenSifre !== process.env.ADMIN_SIFRE) {
+      redirect(`/kisi/${slug}?hata=1`);
+    }
+
+    await pool.query('DELETE FROM kisiler WHERE slug = $1', [slug]);
+    redirect('/');
+  }
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900 p-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <Link
-            href="/"
-            className="text-sm font-medium text-blue-600 hover:underline"
-          >
-            ← Tüm Biyografilere Dön
-          </Link>
+    <main className="max-w-4xl mx-auto p-6">
+      <Link href="/" className="text-blue-600 hover:underline text-sm mb-6 inline-block">
+        ← Tüm Biyografilere Dön
+      </Link>
 
-          <form action={kisiSil}>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="md:col-span-2 bg-white p-6 rounded-xl shadow border">
+          <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold mb-3">
+            {kisi.kategori}
+          </span>
+          <h1 className="text-3xl font-bold mb-2">{kisi.ad}</h1>
+          <p className="text-gray-600 font-medium mb-6">{kisi.meslek}</p>
+
+          <div className="prose max-w-none text-gray-800 leading-relaxed whitespace-pre-line">
+            {kisi.biyografi}
+          </div>
+        </div>
+
+        <aside className="bg-white p-6 rounded-xl shadow border h-fit">
+          {kisi.resim_url && (
+            <img
+              src={kisi.resim_url}
+              alt={kisi.ad}
+              className="w-full h-56 object-cover rounded-lg mb-4"
+            />
+          )}
+
+          <h2 className="text-lg font-bold border-b pb-3 mb-4">Kimlik Kartı</h2>
+          <dl className="space-y-3 text-sm">
+            <div>
+              <dt className="text-gray-500">Doğum / Vefat</dt>
+              <dd className="font-medium">{kisi.dogum_tarihi || '-'}</dd>
+            </div>
+            <div>
+              <dt className="text-gray-500">Doğum Yeri</dt>
+              <dd className="font-medium">{kisi.dogum_yeri || '-'}</dd>
+            </div>
+            <div>
+              <dt className="text-gray-500">Ödüller</dt>
+              <dd className="font-medium">{kisi.oduller || '-'}</dd>
+            </div>
+          </dl>
+
+          <form action={kisiSil} className="mt-6 pt-4 border-t space-y-2">
+            {hata === '1' && (
+              <p className="text-xs text-red-600 font-medium">
+                Hatalı şifre! Silme işlemi iptal edildi.
+              </p>
+            )}
+            <input
+              type="password"
+              name="sifre"
+              required
+              placeholder="Silmek için yönetici şifresi"
+              className="w-full border rounded-lg p-2 text-sm"
+            />
             <button
               type="submit"
-              className="text-sm bg-red-50 text-red-600 border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-100 transition cursor-pointer"
+              className="w-full bg-red-600 text-white text-sm font-medium py-2 rounded-lg hover:bg-red-700 transition"
             >
               Kaydı Sil
             </button>
           </form>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          <article className="md:col-span-2 bg-white p-8 rounded-xl shadow-sm border border-gray-200">
-            <h1 className="text-3xl font-bold mb-2">{kisi.ad}</h1>
-            <p className="text-gray-500 mb-6 border-b pb-4">{kisi.meslek}</p>
-
-            <div className="space-y-4 text-gray-800 leading-relaxed">
-              {paragraflar.map((paragraf, index) => (
-                <p key={index}>{paragraf}</p>
-              ))}
-            </div>
-          </article>
-
-          <aside className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-fit">
-            {kisi.resim_url && (
-              <img
-                src={kisi.resim_url}
-                alt={kisi.ad}
-                className="w-full h-56 object-cover rounded-lg mb-4"
-              />
-            )}
-            <h2 className="text-lg font-bold border-b pb-3 mb-4">
-              Kimlik Kartı
-            </h2>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-gray-500">Doğum / Vefat</dt>
-                <dd className="font-medium">{kisi.dogum_tarihi}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Doğum Yeri</dt>
-                <dd className="font-medium">{kisi.dogum_yeri}</dd>
-              </div>
-              <div>
-                <dt className="text-gray-500">Öne Çıkan Ödül</dt>
-                <dd className="font-medium">{kisi.oduller}</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
+        </aside>
       </div>
     </main>
   );
